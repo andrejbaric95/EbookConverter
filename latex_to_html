@@ -18,11 +18,8 @@ def convert_latex_to_html(text):
     return html_text
 
 
-# Read LaTeX text from file
-with open("input.tex", "r", encoding="utf-8") as f:
-    latex_text = f.read()
-
 # Convert to HTML-like text
+latex_text = input("Enter your Latex file here: "
 html_text = convert_latex_to_html(latex_text)
 
 # Save to a text file, feel free to add your prefered directory
