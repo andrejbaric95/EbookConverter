@@ -1,0 +1,31 @@
+import re
+
+
+
+
+def convert_latex_to_html(text):
+    # Convert bold and italic and chapters
+    text = re.sub(r"\\textit\{([^}]*)\}", r"<i>\1</i>", text)
+    text = re.sub(r"\\textbf\{([^}]*)\}", r"<b>\1</b>", text)
+    # choose h3 or h4 for smaller chapter headings
+    text = re.sub(r"\\chapter\{([^}]*)\}", r"<h2>\1</h2>", text)
+    
+    # Convert paragraph breaks 
+    lines = text.strip().split("\n")
+    lines = [line.strip() for line in lines if line.strip()]  # remove empty lines
+    html_text = "".join([f"<p>{line}</p>" for line in lines])
+    
+    return html_text
+
+
+# Read LaTeX text from file
+with open("input.tex", "r", encoding="utf-8") as f:
+    latex_text = f.read()
+
+# Convert to HTML-like text
+html_text = convert_latex_to_html(latex_text)
+
+# Save to a text file, feel free to add your prefered directory
+with open("output.txt", "w", encoding="utf-8") as f:
+    f.write(html_text)
+
